@@ -1,0 +1,5 @@
+const starBox=document.createElement('div');starBox.className='stars';document.body.prepend(starBox);
+for(let i=0;i<38;i++){const s=document.createElement('span');s.className='star';s.textContent=['✦','✧','⋆','·'][Math.floor(Math.random()*4)];s.style.setProperty('--x',Math.random()*100+'%');s.style.setProperty('--y',Math.random()*100+'%');s.style.setProperty('--dur',(1.5+Math.random()*3)+'s');s.style.fontSize=(10+Math.random()*17)+'px';starBox.appendChild(s)}
+for(const [cl,txt] of [['one','☁️'],['two','☁️']]){const c=document.createElement('div');c.className='cloud '+cl;c.textContent=txt;document.body.appendChild(c)}
+document.querySelectorAll('.editable').forEach(e=>e.setAttribute('spellcheck','true'));
+function burst(){for(let i=0;i<42;i++){const f=document.createElement('div');f.className='floaty';f.textContent=['💗','✨','🌸','⭐','🦋'][Math.floor(Math.random()*5)];f.style.left=Math.random()*100+'vw';f.style.animationDelay=Math.random()*1.2+'s';f.style.fontSize=(16+Math.random()*23)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),8500)}}

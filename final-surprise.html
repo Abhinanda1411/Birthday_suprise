@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Birthday Surprise 🎂</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a class="brand" href="index.html">♡ Birthday Wonderland</a>
+
+        <div class="navlinks">
+            <a href="index.html">Home</a>
+            <a href="memories.html">Memories</a>
+            <a href="letter.html">Letter</a>
+            <a href="flower.html">Flower</a>
+            <a href="final-surprise.html">Surprise</a>
+        </div>
+    </nav>
+
+    <main class="hero">
+
+        <div class="hero-inner">
+
+            <div class="eyebrow">
+                The biggest wish is waiting...
+            </div>
+
+            <h2>Your birthday cake is ready!</h2>
+
+            <div class="cake">
+                🎂
+            </div>
+
+            <p class="lead">
+                Take a deep breath, make your biggest wish,
+                and get ready...
+            </p>
+
+            <div class="countdown" id="countdown">
+                Blow the candle in 3, 2, 1...
+            </div>
+
+            <button class="pill" id="blowButton">
+                Blow the candles! ✨
+            </button>
+
+            <!-- Birthday reveal -->
+
+            <h1 class="birthday-title" id="birthdayTitle">
+
+                HAPPY BIRTHDAY <br>
+
+                <span id="friendName">
+                    HATVI
+                </span>
+
+                💗
+
+            </h1>
+
+            <p class="small-note">
+                The whole universe is celebrating you! ♡
+            </p>
+
+            <div class="page-actions">
+
+                <a class="pill secondary" href="flower.html">
+                    ← Flower Surprise
+                </a>
+
+                <a class="pill secondary" href="index.html">
+                    Back to the beginning ♡
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <div class="footer">
+        made with ♡ and a little bit of stardust
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+
+        document.getElementById('blowButton').onclick = () => {
+
+            const btn = document.getElementById('blowButton');
+
+            const count = document.getElementById('countdown');
+
+            const title = document.getElementById('birthdayTitle');
+
+            btn.disabled = true;
+
+            btn.textContent = 'Make a wish...';
+
+            let n = 3;
+
+            count.textContent = 'Blow the candle in 3...';
+
+            const tick = () => {
+
+                if (n > 1) {
+
+                    n--;
+
+                    count.textContent =
+                        'Blow the candle in ' + n + '...';
+
+                    setTimeout(tick, 1000);
+
+                } else {
+
+                    count.textContent = '✨ Make a wish! ✨';
+
+                    setTimeout(() => {
+
+                        title.classList.add('show');
+
+                        count.textContent =
+                            'The whole universe is celebrating you!';
+
+                        burst();
+
+                        btn.textContent = 'Wish sent with love ♡';
+
+                    }, 850);
+
+                }
+
+            };
+
+            setTimeout(tick, 1000);
+
+        };
+
+    </script>
+
+</body>
+
+</html>
